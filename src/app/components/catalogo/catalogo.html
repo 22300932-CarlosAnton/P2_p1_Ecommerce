@@ -1,0 +1,8 @@
+<header>
+    <h1>Catálogo de Productos</h1>
+</header>
+<section>
+    @for (p of productos(); track p.id) {
+        <app-product-card [producto]="p"></app-product-card>
+    }
+</section>

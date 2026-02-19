@@ -1,0 +1,22 @@
+<article>
+    <img [src]="producto.imagenUrl"
+         alt="{{ producto.nombre }}"
+         class="producto-imagenUrl">
+
+    <div class="contenido">
+        <div class="header">
+            <h3>{{ producto.nombre }}</h3>
+            <p class="precio">
+                {{ producto.precio | currency:'MXN':'symbol':'1.2-2' }}
+            </p>
+        </div>
+
+        <p class="categoria">{{ producto.categoria }}</p>
+        <p class="descripcion">{{ producto.descripcion }}</p>
+
+        <p [ngClass]="producto.enStock ? 'stock-ok' : 'stock-no'">
+            @if(producto.enStock) { En Stock }
+            @else { Agotado }
+        </p>
+    </div>
+</article>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Inventario>
+    <Producto>
+        <id>1</id>
+        <nombre>Agua embotellada</nombre>
+        <precio>1.50</precio>
+        <imagenUrl>https://resources.sanborns.com.mx/imagenes-sanborns-ii/1200/7501086801121.jpg</imagenUrl>
+        <categoria>Bebidas</categoria>
+        <descripcion>Botella de agua purificada de 600ml.</descripcion>
+        <enStock>true</enStock>
+    </Producto>
+
+    <Producto>
+        <id>2</id>
+        <nombre>Leche entera</nombre>
+        <precio>2.00</precio>
+        <imagenUrl>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5jhPbd4p6nfId-NcRp_kRL2Nz44iaaBMM1Q&amp;s</imagenUrl>
+        <categoria>Lácteos</categoria>
+        <descripcion>Leche entera pasteurizada de 1 litro.</descripcion>
+        <enStock>true</enStock>
+    </Producto>
+
+    <Producto>
+        <id>3</id>
+        <nombre>Papel higiénico</nombre>
+        <precio>3.00</precio>
+        <imagenUrl>https://m.media-amazon.com/images/I/71ZY9Vo-VxL._AC_UF1000,1000_QL80_.jpg</imagenUrl>
+        <categoria>Higiene</categoria>
+        <descripcion>Paquete de papel higiénico de 4 rollos.</descripcion>
+        <enStock>true</enStock>
+    </Producto>
+
+    <Producto>
+        <id>4</id>
+        <nombre>Jabón</nombre>
+        <precio>1.00</precio>
+        <imagenUrl>https://m.media-amazon.com/images/I/71qfr3COlNL.jpg</imagenUrl>
+        <categoria>Higiene</categoria>
+        <descripcion>Jabón corporal de 150g.</descripcion>
+        <enStock>true</enStock>
+    </Producto>
+
+    <Producto>
+        <id>5</id>
+        <nombre>Sudadera</nombre>
+        <precio>15.00</precio>
+        <imagenUrl>https://shendyvendy.com/cdn/shop/files/NEGROIII_37154705-625c-4979-8019-1b774c79d303.jpg?v=1750183658&amp;width=1214</imagenUrl>
+        <categoria>Ropa</categoria>
+        <descripcion>Sudadera unisex de algodón.</descripcion>
+        <enStock>true</enStock>
+    </Producto>
+</Inventario>
