@@ -1,8 +1,37 @@
-<header>
-    <h1>Catálogo de Productos</h1>
+<header class="catalog-header">
+  <div class="header-content">
+    <div class="header-text">
+      <h1 class="catalog-title">
+        <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        Catálogo de Productos
+      </h1>
+      <p class="catalog-subtitle">Explora nuestra colección exclusiva</p>
+    </div>
+    <div class="header-badge">
+      <span class="badge-icon">📦</span>
+      <span class="badge-text">{{ inStockCount() }} productos disponibles</span>
+    </div>
+  </div>
 </header>
-<section>
-    @for (p of productos(); track p.id) {
-        <app-product-card [producto]="p"></app-product-card>
+
+@if (products().length === 0) {
+  <div class="loading-state">
+    <div class="loading-spinner"></div>
+    <p>Cargando productos...</p>
+  </div>
+} @else {
+  <section class="products-grid">
+    @for (p of products(); track p.id) {
+      <app-product-card [product]="p" (add)="agregar($event)"></app-product-card>
     }
-</section>
+  </section>
+}
+
+<div class="cart-section">
+  <hr class="section-divider">
+  <app-carrito></app-carrito>
+</div>

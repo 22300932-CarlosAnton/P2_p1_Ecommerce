@@ -1,12 +1,15 @@
-import { Injectable } from '@angular/core';
-import { Producto } from '../models/producto.model';
+import { Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { Producto } from '../models/producto';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
+import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductosService {
+
+  private platformId = inject(PLATFORM_ID);
 
   constructor(private http: HttpClient) {}
 
@@ -16,18 +19,24 @@ export class ProductosService {
     );
   }
 
-  private parseProductsXml(xmlText: string): Producto[] {
+  private parseProductsXml(xml: string): Producto[] {
+
+    // Evita ejecutar DOMParser en SSR
+    if (!isPlatformBrowser(this.platformId)) {
+      return [];
+    }
+
     const parser = new DOMParser();
-    const doc = parser.parseFromString(xmlText, 'application/xml');
+    const xmlDoc = parser.parseFromString(xml, 'text/xml');
 
     // Validación de XML mal formado
-    if (doc.getElementsByTagName('parsererror').length > 0) {
+    if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
       console.error('XML mal formado');
       return [];
     }
 
     // XML es case-sensitive
-    const nodes = Array.from(doc.getElementsByTagName('Producto'));
+    const nodes = Array.from(xmlDoc.getElementsByTagName('Producto'));
 
     return nodes.map((node) => ({
       id: this.getNumber(node, 'id'),
