@@ -1,4 +1,4 @@
-<section class="cart-container">
+<section class="cart-section">
   <div class="cart-header">
     <h2 class="cart-title">
       <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -20,85 +20,92 @@
       <p class="empty-subtext">¡Agrega algunos productos para comenzar!</p>
     </div>
   } @else {
-    <div class="cart-items">
-      @for (item of carrito(); track item.producto.id) {
-        <div class="cart-item">
-          <div class="item-image">
-            @if (item.producto.imagenUrl) {
-              <img [src]="item.producto.imagenUrl" [alt]="item.producto.nombre">
-            } @else {
-              <div class="image-placeholder">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                  <polyline points="21 15 16 10 5 21"></polyline>
-                </svg>
-              </div>
-            }
-          </div>
-          
-          <div class="item-details">
-            <h3 class="item-name">{{ item.producto.nombre }}</h3>
-            <p class="item-price">{{ item.producto.precio | currency:'MXN' }}</p>
-            <p class="item-subtotal">Subtotal: {{ item.producto.precio * item.cantidad | currency:'MXN' }}</p>
-          </div>
+    <div class="cart-layout">
+      <div class="cart-products">
+        @for (item of carrito(); track item.producto.id) {
+          <div class="cart-item">
+            <div class="item-image">
+              @if (item.producto.imagenUrl) {
+                <img [src]="item.producto.imagenUrl" [alt]="item.producto.nombre">
+              } @else {
+                <div class="image-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                </div>
+              }
+            </div>
+            
+            <div class="item-details">
+              <h3 class="item-name">{{ item.producto.nombre }}</h3>
+              <p class="item-price">{{ item.producto.precio | currency:'MXN' }}</p>
+            </div>
 
-          <div class="quantity-controls">
-            <button class="qty-btn qty-decrease" (click)="decrementar(item.producto.id)" title="Disminuir">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-              </svg>
-            </button>
-            <span class="qty-value">{{ item.cantidad }}</span>
-            <button class="qty-btn qty-increase" (click)="incrementar(item.producto.id)" title="Aumentar">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-              </svg>
-            </button>
+            <div class="quantity-controls">
+              <button class="qty-btn qty-decrease" (click)="decrementar(item.producto.id)" title="Disminuir">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+              <span class="qty-value">{{ item.cantidad }}</span>
+              <button class="qty-btn qty-increase" (click)="incrementar(item.producto.id)" title="Aumentar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="item-subtotal">{{ item.producto.precio * item.cantidad | currency:'MN' }}</div>
+            
+            <div class="item-actions">
+              <button class="btn-remove" (click)="quitar(item.producto.id)" title="Quitar del carrito">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
           </div>
-          
-          <div class="item-actions">
-            <button class="btn-remove" (click)="quitar(item.producto.id)" title="Quitar del carrito">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="3 6 5 6 21 6"></polyline>
-                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-              </svg>
-            </button>
+        }
+      </div>
+
+      <div class="order-summary">
+        <h3 class="summary-title">Resumen del Pedido</h3>
+        
+        <div class="summary-content">
+          <div class="summary-row">
+            <span class="summary-label">Subtotal</span>
+            <span class="summary-value">{{ total | currency:'MXN' }}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Envío</span>
+            <span class="summary-value free">Gratis</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total">
+            <span class="summary-label">Total a pagar</span>
+            <span class="summary-value">{{ total | currency:'MXN' }}</span>
           </div>
         </div>
-      }
-    </div>
 
-    <div class="cart-summary">
-      <div class="summary-row">
-        <span class="summary-label">Subtotal</span>
-        <span class="summary-value">{{ total | currency:'MXN' }}</span>
+        <div class="cart-actions">
+          <button class="btn btn-outline" (click)="vaciar()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+            </svg>
+            Vaciar
+          </button>
+          <button class="btn btn-primary" (click)="exportarXML()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
+            </svg>
+            Descargar
+          </button>
+        </div>
       </div>
-      <div class="summary-row">
-        <span class="summary-label">Envío</span>
-        <span class="summary-value free">Gratis</span>
-      </div>
-      <div class="summary-divider"></div>
-      <div class="summary-row total">
-        <span class="summary-label">Total</span>
-        <span class="summary-value">{{ total | currency:'MXN' }}</span>
-      </div>
-    </div>
-
-    <div class="cart-actions">
-      <button class="btn btn-outline" (click)="vaciar()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
-        </svg>
-        Vaciar Carrito
-      </button>
-      <button class="btn btn-primary" (click)="exportarXML()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
-        </svg>
-        Descargar Recibo
-      </button>
     </div>
   }
 </section>

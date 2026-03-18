@@ -1,15 +1,43 @@
-/* Fondo general del catálogo */
+/* Fondo general del catálogo - Professional Light Theme */
 :host {
   display: block;
-  padding: 2rem;
-  background: 
-    radial-gradient(ellipse at top left, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at bottom right, rgba(168, 85, 247, 0.06) 0%, transparent 50%),
-    linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-  min-height: 100vh;
+  padding: 2rem 3rem;
+  background: #f5f5f5;
+  min-height: calc(100vh - 64px);
   box-sizing: border-box;
-  max-width: 1400px;
-  margin: auto;
+  width: 100%;
+  margin: 0;
+}
+
+/* Page Title */
+.catalog-title-container {
+  margin-bottom: 2rem;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333333;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: -0.5px;
+}
+
+.page-title::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 28px;
+  background: #4caf50;
+  border-radius: 3px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 1rem;
+  color: #666666;
+  padding-left: 18px;
 }
 
 /* Header Moderno */
@@ -52,7 +80,7 @@
 .title-icon {
   width: 36px;
   height: 36px;
-  color: #7c3aed;
+  color: #4caf50;
 }
 
 .catalog-subtitle {
@@ -65,13 +93,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
   color: white;
   padding: 10px 18px;
   border-radius: 50px;
   font-weight: 600;
   font-size: 0.9rem;
-  box-shadow: 0 4px 14px 0 rgba(124, 58, 237, 0.3);
+  box-shadow: 0 4px 14px 0 rgba(76, 175, 80, 0.3);
 }
 
 .badge-icon {
@@ -91,8 +119,8 @@
 .loading-spinner {
   width: 48px;
   height: 48px;
-  border: 4px solid #e2e8f0;
-  border-top-color: #7c3aed;
+  border: 3px solid #e0e0e0;
+  border-top-color: #4caf50;
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 1rem;
@@ -105,7 +133,7 @@
 }
 
 .loading-state p {
-  color: #64748b;
+  color: #666666;
   font-size: 1rem;
   margin: 0;
 }
@@ -113,8 +141,8 @@
 /* Grid de productos */
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.75rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
   justify-content: center;
   padding: 1rem 0;
 }
@@ -126,33 +154,39 @@
 
 .section-divider {
   border: none;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+  height: 1px;
+  background: #e0e0e0;
   margin-bottom: 2rem;
 }
 
 /* Responsive */
+@media (max-width: 1200px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
   :host {
     padding: 1rem;
   }
 
-  .catalog-header {
-    padding: 1.5rem;
+  .catalog-title-container {
+    padding: 1rem 1.5rem;
   }
 
-  .header-content {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .catalog-title {
-    font-size: 1.5rem;
+  .page-title {
+    font-size: 1.4rem;
   }
 
   .products-grid {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1.25rem;
+    gap: 1rem;
   }
 }
 

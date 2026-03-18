@@ -42,11 +42,81 @@
 
     <Producto>
         <id>5</id>
-        <nombre>Sudadera</nombre>
-        <precio>650</precio>
-        <imagenUrl>https://shendyvendy.com/cdn/shop/files/NEGROIII_37154705-625c-4979-8019-1b774c79d303.jpg?v=1750183658&amp;width=1214</imagenUrl>
-        <categoria>Ropa</categoria>
-        <descripcion>Sudadera unisex de algodón.</descripcion>
+        <nombre>Pan de caja</nombre>
+        <precio>32</precio>
+        <imagenUrl>https://karmele.com.mx/wp-content/uploads/2021/03/Pan-de-caja-integral-con-semillas-1.jpg</imagenUrl>
+        <categoria>Panadería</categoria>
+        <descripcion>Pan de molde integral de 500g.</descripcion>
+        <enStock>true</enStock>
+    </Producto>
+
+    <Producto>
+        <id>6</id>
+        <nombre>Huevos</nombre>
+        <precio>52</precio>
+        <imagenUrl>https://http2.mlstatic.com/D_NQ_NP_705440-MLM51577829596_092022-O.webp</imagenUrl>
+        <categoria>Huevos</categoria>
+        <descripcion>Paquete de huevos gallina clase A, 30 piezas.</descripcion>
+        <enStock>true</enStock>
+    </Producto>
+
+    <Producto>
+        <id>7</id>
+        <nombre>Queso fresco</nombre>
+        <precio>65</precio>
+        <imagenUrl>https://metepec.grillhouse.mx/cdn/shop/products/10602NBpanelaartesanal400gPL20EC_84e95bf5-b3f3-435a-90ec-6508706b3f81_800x.jpg?v=1652405662</imagenUrl>
+        <categoria>Lácteos</categoria>
+        <descripcion>Queso fresco de vaca de 400g.</descripcion>
+        <enStock>true</enStock>
+    </Producto>
+
+    <Producto>
+        <id>8</id>
+        <nombre>Jugo de naranja</nombre>
+        <precio>28</precio>
+        <imagenUrl>https://ayudabartender.com/cdn/shop/products/MEZCLADOR_JUGO_DE_NARANJA_JUMEX_UNICO_FRESCO_1000_ml_Venta_de_licores_mayoreo_bar_a_domicilio_con_entrega_en_casa_comprar_Botellas_con_descuento_Shopping_compras_desde_casa_envio_777x.png?v=1616840304</imagenUrl>
+        <categoria>Bebidas</categoria>
+        <descripcion>Jugo natural de naranja de 1 litro.</descripcion>
+        <enStock>true</enStock>
+    </Producto>
+
+    <Producto>
+        <id>9</id>
+        <nombre>Arroz</nombre>
+        <precio>38</precio>
+        <imagenUrl>https://lagranbodega.vteximg.com.br/arquivos/ids/298212-1000-1000/7501071301452.jpg?v=638449210123600000</imagenUrl>
+        <categoria>Granos</categoria>
+        <descripcion>Arroz blanco de primera calidad de 1kg.</descripcion>
+        <enStock>true</enStock>
+    </Producto>
+
+    <Producto>
+        <id>10</id>
+        <nombre>Pasta dental</nombre>
+        <precio>45</precio>
+        <imagenUrl>https://superlavioleta.com/cdn/shop/files/Cremadentalcolgate140mltripleaccion.jpg?v=1743517533</imagenUrl>
+        <categoria>Higiene</categoria>
+        <descripcion>Pasta dental con flúor de 150ml.</descripcion>
+        <enStock>true</enStock>
+    </Producto>
+
+    <Producto>
+        <id>11</id>
+        <nombre>Café soluble</nombre>
+        <precio>89</precio>
+        <imagenUrl>https://www.supermercadoseljamon.com/documents/10180/892067/20001042_G.jpg</imagenUrl>
+        <categoria>Bebidas</categoria>
+        <descripcion>Café soluble instantáneo de 200g.</descripcion>
+        <enStock>true</enStock>
+    </Producto>
+
+    <Producto>
+        <id>12</id>
+        <nombre>Frijoles</nombre>
+        <precio>32</precio>
+        <imagenUrl>https://www.laranitadelapaz.com.mx/images/thumbs/0005569_frijol-peruano-verde-valle-bolsa-de-1-kg_625.jpeg</imagenUrl>
+        <categoria>Granos</categoria>
+        <descripcion>Frijoles negros refritos de 1kg.</descripcion>
         <enStock>true</enStock>
     </Producto>
 </Inventario>

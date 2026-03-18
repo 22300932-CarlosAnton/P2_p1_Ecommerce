@@ -3,12 +3,11 @@ import { Producto } from '../../models/producto';
 import { ProductosService } from '../../services/productos';
 import { CarritoService } from '../../services/carrito';
 import { ProductCardComponent } from '../product-card/product-card';
-import { CarritoComponent } from '../carrito/carrito';
 
 @Component({
   selector: 'app-catalogo',
   standalone: true,
-  imports: [ProductCardComponent, CarritoComponent],
+  imports: [ProductCardComponent],
   templateUrl: './catalogo.html',
   styleUrls: ['./catalogo.css'],
 })
