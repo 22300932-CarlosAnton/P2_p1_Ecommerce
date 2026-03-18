@@ -15,7 +15,10 @@
 }
 
 .page-title {
-  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.75rem;
   font-weight: 700;
   color: #333333;
   margin: 0 0 0.25rem 0;
@@ -31,6 +34,12 @@
   border-radius: 3px;
   margin-right: 12px;
   vertical-align: middle;
+}
+
+.cart-icon {
+  width: 26px;
+  height: 26px;
+  color: #4caf50;
 }
 
 .page-subtitle {
