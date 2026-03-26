@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, computed } from '@angular/core'; // ← OnInit e inject agregados
 import { Producto } from '../../models/producto';
 import { ProductosService } from '../../services/productos';
 import { CarritoService } from '../../services/carrito';
@@ -11,17 +11,20 @@ import { ProductCardComponent } from '../product-card/product-card';
   templateUrl: './catalogo.html',
   styleUrls: ['./catalogo.css'],
 })
-export class CatalogoComponent {
+export class CatalogoComponent implements OnInit {
+  private productsService = inject(ProductosService); // ← patrón nuevo
+  private carritoService = inject(CarritoService);    // ← migrado desde constructor
+
   products = signal<Producto[]>([]);
   inStockCount = computed(() => this.products().filter(p => p.enStock).length);
 
-  constructor(
-    private productsService: ProductosService,
-    private carritoService: CarritoService
-  ) {
-    this.productsService.getAll().subscribe({
-      next: (data) => this.products.set(data),
-      error: (err) => console.error('Error cargando XML:', err),
+  ngOnInit(): void {
+    this.productsService.getAll().subscribe({        // ← getAll() según el servicio
+      next: (data) => {
+        this.products.set(data);
+        console.log('Productos recibidos:', data);   // ← dentro del callback next
+      },
+      error: (err) => console.error('Error al obtener productos:', err),
     });
   }
 
